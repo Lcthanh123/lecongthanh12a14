@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang cá nhân - Lê Công Thành</title>
+
+    <!-- Trang trí giao diện CSS Chuyên nghiệp & Phân loại Categories -->
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --primary-dark: #1557b0;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #202124;
+            --text-muted: #5f6368;
+            --border-color: #dadce0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Thanh điều hướng Danh mục (Categories Bar) dính cố định khi cuộn */
+        nav.category-nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 12px 0;
+        }
+
+        nav.category-nav .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 15px;
+        }
+
+        nav.category-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.2s ease;
+            background-color: #f1f3f4;
+            font-size: 0.95em;
+        }
+
+        nav.category-nav a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .category-card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #e8eaed;
+            padding-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .category-card h3 {
+            color: #3c4043;
+            margin-top: 20px;
+        }
+
+        .profile-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-img {
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.88em;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .upload-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .profile-bio {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        ul, ol {
+            background-color: #f8f9fa;
+            padding: 15px 25px 15px 40px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .schedule-table caption {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            text-align: left;
+            font-size: 1.05em;
+        }
+
+        .schedule-table th, 
+        .schedule-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 0.95em;
+        }
+
+        .schedule-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .bg-toan { background-color: #e8f0fe; color: #1967d2; font-weight: bold; }
+        .bg-van { background-color: #fce8e6; color: #c5221f; font-weight: bold; }
+        .bg-anh { background-color: #e6f4ea; color: #137333; font-weight: bold; }
+        .bg-tin { background-color: #feefc3; color: #b06000; font-weight: bold; }
+        .bg-ly { background-color: #f3e8fd; color: #7627bb; font-weight: 500; }
+        .bg-hoa { background-color: #e4f7fb; color: #007b83; font-weight: 500; }
+        .bg-su { background-color: #fff0f5; color: #b8125a; font-weight: 500; }
+        .bg-hdtn { background-color: #f1f3f4; color: #3c4043; font-weight: 500; }
+        .bg-cn { background-color: #e8eaed; color: #202124; font-weight: 500; }
+        .bg-thechat { background-color: #e6f4ea; color: #137333; font-weight: 500; }
+        .bg-qp { background-color: #fce8e6; color: #c5221f; font-weight: 500; }
+        .bg-empty { color: #aaa; background-color: #fafafa; }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        .form-inline {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        input[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        input[type="submit"]:hover {
+            background-color: var(--primary-dark);
+        }
+
+        input[type="reset"] {
+            background-color: #5f6368;
+            color: white;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #3c4043;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh Điều Hướng Categories -->
+    <nav class="category-nav">
+        <div class="nav-container">
+            <a href="#gioi-thieu">📌 Giới thiệu</a>
+            <a href="#so-thich">🎯 Sở thích & Kế hoạch</a>
+            <a href="#tkb">📅 Thời khóa biểu</a>
+            <a href="#truyen-thong">🎬 Truyền thông & Liên kết</a>
+            <a href="#gop-y">✉️ Góp ý & Liên hệ</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header id="top">
+            <h1>PORTFOLIO CÁ NHÂN - LÊ CÔNG THÀNH</h1>
+            <p>Học sinh Lớp <b>12A14</b> | <b>Trường THPT Nguyễn Bỉnh Khiêm</b></p>
+        </header>
+
+        <!-- Category 1: Giới thiệu & Khung Avatar tự động lưu -->
+        <section id="gioi-thieu" class="category-card">
+            <h2>1. Giới thiệu bản thân</h2>
+            <div class="profile-wrapper">
+                <div class="avatar-container">
+                    <!-- Ảnh đại diện mặc định là tệp images/avatar.jpg hoặc ảnh SVG dự phòng -->
+                    <img src="images/avatar.jpg" 
+                         onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'180\' height=\'180\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'50\' fill=\'%231a73e8\'/><circle cx=\'50\' cy=\'40\' r=\'20\' fill=\'%23ffffff\'/><path d=\'M20 85 a35 35 0 0 1 60 0 Z\' fill=\'%23ffffff\'/></svg>'"
+                         alt="Ảnh chân dung Lê Công Thành" 
+                         id="avatarPreview" 
+                         width="180" 
+                         height="180" 
+                         class="avatar-img">
+                    
+                    <label for="avatarInput" class="upload-btn">📷 Thay & Lưu ảnh từ máy</label>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                </div>
+                <div class="profile-bio">
+                    <p>
+                        Xin chào! Tôi là <strong>Lê Công Thành</strong>, học sinh lớp <u>12A14</u> trường <strong>THPT Nguyễn Bỉnh Khiêm</strong>.
+                    </p>
+                    <p>
+                        Tôi có niềm đam mê đặc biệt với môn <mark>Tin học và Thiết kế Web</mark>. Trang web cá nhân này được xây dựng dạng danh mục chuyên nghiệp để tổng hợp toàn bộ các nội dung bài học, sản phẩm thực hành và hồ sơ cá nhân của tôi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category 2: Sở thích & Kế hoạch -->
+        <section id="so-thich" class="category-card">
+            <h2>2. Sở thích & Kế hoạch phát triển</h2>
+            
+            <h3>Sở thích cá nhân (Danh sách không thứ tự)</h3>
+            <ul>
+                <li>Khám phá các ngôn ngữ và công nghệ thiết kế Web mới.</li>
+                <li>Rèn luyện thể thao: Chơi cầu lông và bóng rổ sau giờ học.</li>
+                <li>Lắng nghe âm nhạc Lofi thư giãn khi làm bài tập Tin học.</li>
+            </ul>
+
+            <h3>Kế hoạch năm học lớp 12 (Danh sách có thứ tự)</h3>
+            <ol>
+                <li>Hoàn thành dự án Thiết kế Web cá nhân đạt điểm 10 tối đa.</li>
+                <li>Ôn luyện kiến thức đạt điểm cao trong kỳ thi Tốt nghiệp THPT.</li>
+                <li>Thi đỗ vào ngành Công nghệ Thông tin trường Đại học mơ ước.</li>
+            </ol>
+        </section>
+
+        <!-- Category 3: Thời khóa biểu 12A14 -->
+        <section id="tkb" class="category-card">
+            <h2>3. Thời khóa biểu học tập - Lớp 12A14</h2>
+            <p><i>Áp dụng chính thức từ ngày: 16/11/2026</i></p>
+            
+            <div class="table-responsive">
+                <table border="1" class="schedule-table">
+                    <caption><b>BUỔI SÁNG (Tiết 1 - Tiết 5)</b></caption>
+                    <thead>
+                        <tr>
+                            <th>Tiết</th>
+                            <th>Thứ 2</th>
+                            <th>Thứ 3</th>
+                            <th>Thứ 4</th>
+                            <th>Thứ 5</th>
+                            <th>Thứ 6</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Tiết 1</b></td>
+                            <td rowspan="2" class="bg-hdtn">HĐ trải nghiệm</td>
+                            <td rowspan="2" class="bg-van">Ngữ văn</td>
+                            <td class="bg-su">Lịch sử</td>
+                            <td rowspan="2" class="bg-ly">Vật lí</td>
+                            <td class="bg-hdtn">HĐ trải nghiệm</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tiết 2</b></td>
+                            <td class="bg-tin">Tin học</td>
+                            <td class="bg-hoa">Hóa học</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tiết 3</b></td>
+                            <td class="bg-su">Lịch sử</td>
+                            <td class="bg-tin">Tin học</td>
+                            <td class="bg-hoa">Hóa học</td>
+                            <td class="bg-van">Ngữ văn</td>
+                            <td class="bg-anh">Tiếng Anh</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tiết 4</b></td>
+                            <td class="bg-cn">Công nghệ CN</td>
+                            <td class="bg-anh">Tiếng Anh</td>
+                            <td rowspan="2" class="bg-toan">Toán</td>
+                            <td rowspan="2" class="bg-toan">Toán</td>
+                            <td class="bg-anh">Tiếng Anh</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tiết 5</b></td>
+                            <td class="bg-hoa">Hóa học</td>
+                            <td class="bg-cn">Công nghệ CN</td>
+                            <td class="bg-ly">Vật lí</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <br>
+
+            <div class="table-responsive">
+                <table border="1" class="schedule-table">
+                    <caption><b>BUỔI CHIỀU</b></caption>
+                    <thead>
+                        <tr>
+                            <th>Tiết</th>
+                            <th>Thứ 2</th>
+                            <th>Thứ 3</th>
+                            <th>Thứ 4</th>
+                            <th>Thứ 5</th>
+                            <th>Thứ 6</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Tiết 2 - 3</b></td>
+                            <td class="bg-empty">-</td>
+                            <td class="bg-thechat">Giáo dục thể chất</td>
+                            <td class="bg-empty">-</td>
+                            <td class="bg-empty">-</td>
+                            <td class="bg-empty">-</td>
+                        </tr>
+                        <tr>
+                            <td><b>Tiết 4</b></td>
+                            <td class="bg-empty">-</td>
+                            <td class="bg-qp">GDQP AN</td>
+                            <td class="bg-empty">-</td>
+                            <td class="bg-empty">-</td>
+                            <td class="bg-empty">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Category 4: Truyền thông & Siêu liên kết -->
+        <section id="truyen-thong" class="category-card">
+            <h2>4. Truyền thông & Siêu liên kết</h2>
+            
+            <p><b>Video bài học yêu thích:</b></p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/aqxYioHAlU0" title="Video bài học Tin học" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+            <p><b>Các liên kết kết nối cá nhân:</b></p>
+            <ul>
+                <li>Trang thông tin trường học: <a href="[suspicious link removed]" target="_blank">Cổng thông tin học tập</a></li>
+                <li>Gửi Email liên hệ: <a href="mailto:lecongthanhiq@gmail.com">lecongthanhiq@gmail.com</a></li>
+                <li>Số điện thoại cá nhân: <a href="tel:0355031549">0355.031.549</a></li>
+            </ul>
+        </section>
+
+        <!-- Category 5: Biểu mẫu liên hệ & Góp ý -->
+        <section id="gop-y" class="category-card">
+            <h2>5. Biểu mẫu liên hệ & Góp ý</h2>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="ho_ten">Họ và tên của bạn:</label>
+                    <input type="text" id="ho_ten" name="ho_ten" placeholder="Nhập họ và tên đầy đủ..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Địa chỉ Email:</label>
+                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Giới tính:</label>
+                    <div class="form-inline">
+                        <label for="gt_nam"><input type="radio" id="gt_nam" name="gioi_tinh" value="Nam" checked> Nam</label> &nbsp;&nbsp;
+                        <label for="gt_nu"><input type="radio" id="gt_nu" name="gioi_tinh" value="Nu"> Nữ</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tinh_thanh">Tỉnh / Thành phố:</label>
+                    <select id="tinh_thanh" name="tinh_thanh">
+                        <option value="Hà Nội">Hà Nội</option>
+                        <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                        <option value="Đà Nẵng">Đà Nẵng</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Chủ đề quan tâm:</label>
+                    <div class="form-inline">
+                        <label for="cb_web"><input type="checkbox" id="cb_web" name="quan_tam" value="Web"> Thiết kế Web</label> &nbsp;&nbsp;
+                        <label for="cb_laptrinh"><input type="checkbox" id="cb_laptrinh" name="quan_tam" value="LapTrinh"> Lập trình ứng dụng</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="noi_dung">Lời nhắn góp ý:</label>
+                    <textarea id="noi_dung" name="noi_dung" rows="4" placeholder="Viết lời nhắn tại đây..."></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <input type="submit" value="Gửi liên hệ">
+                    <input type="reset" value="Nhập lại">
+                </div>
+            </form>
+        </section>
+
+        <footer>
+            <p>© 2026 Bản quyền thuộc về <b>Lê Công Thành - 12A14 - THPT Nguyễn Bỉnh Khiêm</b></p>
+            <p><a href="#top">⬆ Về đầu trang</a></p>
+        </footer>
+    </div>
+
+    <!-- Đoạn mã JavaScript tự động lưu & khôi phục ảnh đại diện qua localStorage -->
+    <script>
+        const avatarInput = document.getElementById('avatarInput');
+        const avatarPreview = document.getElementById('avatarPreview');
+
+        // 1. Tự động kiểm tra và khôi phục ảnh đã lưu từ localStorage khi mở trang web
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedAvatar = localStorage.getItem('userAvatar_LeCongThanh');
+            if (savedAvatar) {
+                avatarPreview.src = savedAvatar;
+            }
+        });
+
+        // 2. Khi chọn ảnh mới từ máy tính, chuyển sang Base64 và lưu cố định vào localStorage
+        avatarInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result;
+                    avatarPreview.src = base64Image;
+                    // Lưu dữ liệu ảnh vào bộ nhớ trình duyệt
+                    localStorage.setItem('userAvatar_LeCongThanh', base64Image);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
